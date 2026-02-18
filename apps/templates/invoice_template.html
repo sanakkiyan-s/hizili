@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 12px; padding: 30px; color: #000; }
+    .header, .footer { text-align: center; }
+    .details, .items, .totals { width: 100%; margin-top: 20px; }
+    .items, .totals { border-collapse: collapse; }
+    .items th, .items td, .totals th, .totals td { border: 1px solid #ccc; padding: 6px; text-align: right; }
+    .items th:first-child, .items td:first-child,
+    .items th:nth-child(2), .items td:nth-child(2) { text-align: left; }
+    .bold { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>HIZLI FOOD SOLUTIONS PVT LTD's</h2>
+    <p>Door No.127, Second Floor, Room No.6, 100 Feet Bye Pass Road, Vijayanagar, Velacheri, Chennai, Chennai City Corporation, Tamil Nadu, India, 600042</p>
+    <p>GSTIN: - 12425999000409| FSSAI: - 33AAHCH7520G1ZS</p>
+    <h3>TAX INVOICE / BILL OF SUPPLY</h3>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+    <div style="width: 50%; text-align: left;">
+      <p><strong>Bill To / Ship To:</strong> {{ customer_name }}</p>
+      <p>{{ map_address }}</p>
+    </div>
+    <div style="width: 50%; text-align: right;">
+      <p><strong>Invoice No.:</strong> {{ invoice_no }}</p>
+      <p><strong>Date:</strong> {{ date }}</p>
+      <p><strong>Order No.:</strong> {{ order_no }}</p>
+      <p><strong>Place of Supply:</strong> {{ place_of_supply }}</p>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th>SR No</th><th>Item</th><th>Qty</th><th>Rate</th>
+        <th>Disc.</th><th>Taxable Amt</th><th>CGST</th><th>SGST</th><th>CGST  Amt.</th><th>SGST Amt.</th><th>Total Amt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ item.name }}<br><small>{{ item.hsn }}</small></td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.rate }}</td>
+        <td>{{ item.discount }}</td>
+        <td>{{ item.taxable_amount }}</td>
+        <td>{{ item.cgst }} %</td>
+        <td>{{ item.sgst }} %</td>
+        <td>{{ item.cgst_amt }}</td>
+        <td>{{ item.sgst_amt }}</td>
+        <td>{{ item.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td colspan="8" class="bold">Item Total</td><td>{{ item_total }}</td></tr>
+    <tr><td colspan="8" class="bold">Applied Coupon</td><td>{{ coupon_discount }}</td></tr>
+    <tr><td colspan="8" class="bold">Delivery Fee(Incl. Tax)</td><td>{{ delivery_fee }}</td></tr>
+    <tr><td colspan="8" class="bold">Coin Used</td><td> {{ used_coin }}</td></tr>
+    <tr><td colspan="8" class="bold">Round Off</td><td> {{ round_off }}</td></tr>
+    <tr><td colspan="8" class="bold">Invoice Value</td><td class="bold">{{ invoice_value }}</td></tr>
+  </table>
+
+  <div class="footer">
+    <p style="margin-top: 40px;">Charges/Fees apportioned to each product as per GST rules.</p>
+  </div>
+
+</body>
+</html>

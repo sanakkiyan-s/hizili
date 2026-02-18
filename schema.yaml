@@ -1,0 +1,6448 @@
+openapi: 3.0.3
+info:
+  title: Hizli API
+  version: 1.0.0
+  description: API Documentation for Hizli
+paths:
+  /api/admin/ticket/cud/:
+    get:
+      operationId: admin_ticket_cud_list
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TicketCUD'
+          description: ''
+    post:
+      operationId: admin_ticket_cud_create
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+  /api/admin/ticket/cud/{id}/:
+    get:
+      operationId: admin_ticket_cud_retrieve
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+    put:
+      operationId: admin_ticket_cud_update
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketCUD'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+    patch:
+      operationId: admin_ticket_cud_partial_update
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTicketCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTicketCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTicketCUD'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+    delete:
+      operationId: admin_ticket_cud_destroy
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/admin/ticket/cud/{id}/meta/:
+    get:
+      operationId: admin_ticket_cud_meta_retrieve_2
+      description: Returns the meta details for update from serializer.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+  /api/admin/ticket/cud/meta/:
+    get:
+      operationId: admin_ticket_cud_meta_retrieve
+      description: Returns the meta details for create from serializer.
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCUD'
+          description: ''
+  /api/brewmark/list/:
+    get:
+      operationId: brewmark_list_retrieve
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Brew Mark
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/brewmark/list/table-meta/:
+    get:
+      operationId: brewmark_list_table_meta_retrieve
+      description: |-
+        Sends out all the necessary config for the front-end table. The
+        config can vary based on user permission and preference.
+      tags:
+      - Brew Mark
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/category/list/:
+    get:
+      operationId: category_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Category
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAppCategoryListList'
+          description: ''
+  /api/category/list/table-meta/:
+    get:
+      operationId: category_list_table_meta_retrieve
+      description: |-
+        Sends out all the necessary config for the front-end table. The
+        config can vary based on user permission and preference.
+      tags:
+      - Category
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppCategoryList'
+          description: ''
+  /api/coin/:
+    get:
+      operationId: coin_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Coin
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCoinLedgerListList'
+          description: ''
+  /api/coupon/apply/:
+    post:
+      operationId: coupon_apply_create
+      description: |-
+        Handles POST requests to apply a coupon code.
+
+        Validates the coupon and applies it to the user's cart if valid.
+      tags:
+      - Coupon
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplyCoupon'
+          description: ''
+  /api/coupon/list/:
+    get:
+      operationId: coupon_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Coupon
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAppCouponListList'
+          description: ''
+  /api/coupon/remove/:
+    post:
+      operationId: coupon_remove_create
+      description: Remove the applied coupon from the user's cart.
+      tags:
+      - Coupon
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/customer/address/cud/:
+    post:
+      operationId: customer_address_cud_create
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Address
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressBookCUD'
+          description: ''
+  /api/customer/address/cud/{id}/:
+    put:
+      operationId: customer_address_cud_update
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this address book.
+        required: true
+      tags:
+      - Address
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddressBookCUD'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddressBookCUD'
+          description: ''
+    delete:
+      operationId: customer_address_cud_destroy
+      description: Overwrite delete method to return 204 status code if address is
+        deleted successfully.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this address book.
+        required: true
+      tags:
+      - Address
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/customer/address/list/:
+    get:
+      operationId: customer_address_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: query
+        name: is_selected
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: user
+        schema:
+          type: integer
+      tags:
+      - Address
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAddressBookListList'
+          description: ''
+  /api/customer/brewmark/create/:
+    post:
+      operationId: customer_brewmark_create_create
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Brew Mark
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrewMarkCUD'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrewMarkCUD'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BrewMarkCUD'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrewMarkCUD'
+          description: ''
+  /api/customer/brewmark/create/{id}/:
+    delete:
+      operationId: customer_brewmark_create_destroy
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this brew mark.
+        required: true
+      tags:
+      - Brew Mark
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/customer/brewmark/delete/:
+    post:
+      operationId: customer_brewmark_delete_create
+      description: API view to handle the deletion of a BrewMark entry.
+      tags:
+      - Brew Mark
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/customer/brewmark/list/:
+    get:
+      operationId: customer_brewmark_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: user
+        schema:
+          type: integer
+      tags:
+      - Brew Mark
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBrewMarkListList'
+          description: ''
+  /api/customer/cart/detail/:
+    get:
+      operationId: customer_cart_detail_retrieve
+      description: Get the cart details.
+      tags:
+      - Cart
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartDetail'
+          description: ''
+  /api/customer/cart/detail/base/:
+    get:
+      operationId: customer_cart_detail_base_retrieve
+      description: Get the cart details.
+      tags:
+      - Cart
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseCartDetail'
+          description: ''
+  /api/customer/cart/update/:
+    post:
+      operationId: customer_cart_update_create
+      description: Create the cart item.
+      tags:
+      - Cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartAddRemove'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CartAddRemove'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CartAddRemove'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartAddRemove'
+          description: ''
+  /api/customer/current-location/:
+    post:
+      operationId: customer_current_location_create
+      description: Retrieve user's current location.
+      tags:
+      - Address
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCurrentLocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserCurrentLocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserCurrentLocation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserCurrentLocation'
+          description: ''
+  /api/customer/ratings/create/:
+    post:
+      operationId: customer_ratings_create_create
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Ratings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RatingsCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RatingsCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RatingsCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RatingsCreate'
+          description: ''
+  /api/customer/ratings/list/:
+    get:
+      operationId: customer_ratings_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: query
+        name: order
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Ratings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRatingsListList'
+          description: ''
+  /api/customer/validate-current-location/:
+    get:
+      operationId: customer_validate_current_location_retrieve
+      description: Return Current location is servable or not.
+      tags:
+      - Address
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/home-page/:
+    get:
+      operationId: home_page_retrieve
+      description: API View for home page
+      tags:
+      - Home Page
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomePage'
+          description: ''
+  /api/home-page/{section_id}/:
+    get:
+      operationId: home_page_retrieve_2
+      description: API View for home page
+      parameters:
+      - in: path
+        name: section_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Home Page
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomePage'
+          description: ''
+  /api/order/cancel/:
+    post:
+      operationId: order_cancel_create
+      description: API View for Order Cancellation
+      tags:
+      - Order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancellation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderCancellation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderCancellation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderCancellation'
+          description: ''
+  /api/order/detail/{id}/:
+    get:
+      operationId: order_detail_retrieve
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this order.
+        required: true
+      tags:
+      - Order
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppOrderDetail'
+          description: ''
+  /api/order/list/:
+    get:
+      operationId: order_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Order
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAppOrderListList'
+          description: ''
+  /api/payment/make-payment/:
+    post:
+      operationId: payment_make_payment_create
+      description: |-
+        Handle POST request to create Razorpay payment order.
+
+        Returns:
+            JSON response with Razorpay order data or validation error.
+      tags:
+      - Cart
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/payment/verify-payment/{uuid}/:
+    post:
+      operationId: payment_verify_payment_create
+      description: |-
+        Handle POST request to verify Razorpay payment signature.
+
+        Returns:
+            JSON response indicating whether the payment is verified.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyPayment'
+          description: ''
+  /api/product/list/:
+    get:
+      operationId: product_list_retrieve
+      description: Overridden to maintain applications response schema.
+      tags:
+      - Product
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/ticket/detail/{id}/:
+    get:
+      operationId: ticket_detail_retrieve
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this ticket.
+        required: true
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppTicketDetail'
+          description: ''
+  /api/ticket/list/:
+    get:
+      operationId: ticket_list_list
+      description: Overridden to maintain applications response schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page-size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Ticket
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAppTicketListList'
+          description: ''
+  /api/user/profile/:
+    get:
+      operationId: user_profile_retrieve_2
+      description: Get function for view user profiles
+      tags:
+      - User
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppUserDetail'
+          description: ''
+components:
+  schemas:
+    AddressBookCUD:
+      type: object
+      description: Serializer for AddressBook CUD
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        map_address:
+          type: string
+          maxLength: 512
+        name:
+          type: string
+          maxLength: 512
+        house_no:
+          type: string
+          maxLength: 512
+        building_block:
+          type: string
+          nullable: true
+          maxLength: 512
+        landmark:
+          type: string
+          nullable: true
+          maxLength: 512
+        label:
+          type: string
+          maxLength: 512
+        receiver_name:
+          type: string
+          maxLength: 512
+      required:
+      - building_block
+      - house_no
+      - label
+      - landmark
+      - latitude
+      - longitude
+      - map_address
+      - name
+    AddressBookList:
+      type: object
+      description: Serializer class for listing addresses
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        map_address:
+          type: string
+          maxLength: 512
+        name:
+          type: string
+          maxLength: 512
+        house_no:
+          type: string
+          maxLength: 512
+        building_block:
+          type: string
+          nullable: true
+          maxLength: 512
+        landmark:
+          type: string
+          nullable: true
+          maxLength: 512
+        label:
+          type: string
+          maxLength: 512
+        receiver_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_selected:
+          type: boolean
+      required:
+      - created_at
+      - house_no
+      - id
+      - label
+      - latitude
+      - longitude
+      - map_address
+      - name
+      - user
+    AppBanner:
+      type: object
+      description: Serializer for AppBanner.
+      properties:
+        image:
+          type: string
+          readOnly: true
+        url:
+          type: string
+          nullable: true
+      required:
+      - image
+    AppCategoryList:
+      type: object
+      description: Serializer class for listing categories
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: string
+          readOnly: true
+        url:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - identity
+      - image
+      - url
+    AppCouponList:
+      type: object
+      description: Serializer for listing coupons available in the app.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        thumbnail:
+          type: integer
+          nullable: true
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+        discount_amount_upto:
+          type: number
+          format: double
+          nullable: true
+        min_transaction_amount:
+          type: number
+          format: double
+        max_transaction_amount:
+          type: number
+          format: double
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        categories:
+          type: array
+          items:
+            type: integer
+            nullable: true
+        is_coupon_valid:
+          type: string
+          readOnly: true
+        is_coupon_applied:
+          type: string
+          readOnly: true
+      required:
+      - coupon_code
+      - description
+      - discount_value
+      - id
+      - is_coupon_applied
+      - is_coupon_valid
+      - max_transaction_amount
+      - min_transaction_amount
+      - valid_from
+      - valid_to
+    AppOrderDetail:
+      type: object
+      description: Serializer class for Order Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        ordered_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppOrderItemDetail'
+        total_price:
+          type: number
+          format: double
+        total_item_price:
+          type: number
+          format: double
+        handling_fee:
+          type: number
+          format: double
+        processing_fee:
+          type: number
+          format: double
+        gst_amount:
+          type: number
+          format: double
+        delivery_fee:
+          type: number
+          format: double
+        payable_amount:
+          type: number
+          format: double
+        saved_amount:
+          type: number
+          format: double
+        delivered_on:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        eta:
+          type: string
+          readOnly: true
+        address:
+          type: string
+          readOnly: true
+        delivery_partner_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_partner_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        tracking_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        is_rated:
+          type: string
+          readOnly: true
+        rating:
+          type: string
+          readOnly: true
+        delivery_duration:
+          type: string
+          readOnly: true
+      required:
+      - address
+      - created_at
+      - delivery_duration
+      - eta
+      - id
+      - is_rated
+      - ordered_items
+      - rating
+    AppOrderItemDetail:
+      type: object
+      description: Serializer class for Order Item Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        combo_detail:
+          nullable: true
+        product:
+          $ref: '#/components/schemas/OrderProduct'
+        variant:
+          $ref: '#/components/schemas/OrderVariant'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        total_price:
+          type: number
+          format: double
+      required:
+      - id
+      - product
+      - quantity
+      - variant
+    AppOrderList:
+      type: object
+      description: Serializer class for App Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        products:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        payable_amount:
+          type: number
+          format: double
+        tracking_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        is_rated:
+          type: string
+          readOnly: true
+        rating:
+          type: string
+          readOnly: true
+        delivery_duration:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - delivery_duration
+      - id
+      - is_rated
+      - products
+      - rating
+    AppTicketDetail:
+      type: object
+      description: Serializer for detailed representation of a Ticket object in the
+        mobile API.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        subject:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        order:
+          $ref: '#/components/schemas/AppOrderList'
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - description
+      - file
+      - id
+      - order
+      - subject
+    AppTicketList:
+      type: object
+      description: Serializer for listing ticket details in the mobile API.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        subject:
+          type: string
+          maxLength: 512
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - subject
+    AppUserDetail:
+      type: object
+      description: Serializer class for App User Details
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        phone_number:
+          type: string
+          maxLength: 128
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+      required:
+      - id
+      - phone_number
+      - profile_picture
+    ApplyCoupon:
+      type: object
+      description: |-
+        Serializer to apply a coupon to the user's cart.
+
+        It validates the coupon code and checks if it can be applied to the user's cart.
+      properties:
+        coupon_code:
+          type: string
+          writeOnly: true
+          maxLength: 50
+      required:
+      - coupon_code
+    BaseCartDetail:
+      type: object
+      description: |-
+        Read only version of the `AppModelSerializer`. Does not
+        support write operations.
+
+        Note:
+            Never mix the `read` and `write` serializers, handle them separate.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+      required:
+      - id
+    BaseCategoryList:
+      type: object
+      description: Serializer for listing categories in a read-only format.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+      required:
+      - id
+      - identity
+    BaseFileRetrieve:
+      type: object
+      description: Base Serializer for id and Image url
+      properties:
+        id:
+          type: integer
+        file:
+          type: string
+      required:
+      - file
+      - id
+    BaseIdentity:
+      type: object
+      description: Base serializer for id and identity
+      properties:
+        id:
+          type: integer
+        identity:
+          type: string
+      required:
+      - id
+      - identity
+    BaseInvoice:
+      type: object
+      description: Base Serializer class for Invoice
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        transaction_id:
+          type: string
+          nullable: true
+          maxLength: 512
+        transaction_method:
+          type: string
+          nullable: true
+          maxLength: 512
+        paid_on:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - id
+    BaseKitchen:
+      type: object
+      description: Base serializer class for Kitchen Details
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        poc_name:
+          type: string
+          maxLength: 512
+        poc_number:
+          type: string
+          maxLength: 128
+        is_active:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - identity
+      - is_active
+      - poc_name
+      - poc_number
+    BaseProduct:
+      type: object
+      description: Base serializer class for Product details
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/BaseIdentity'
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+      required:
+      - category
+      - id
+      - identity
+      - image
+    BaseUser:
+      type: object
+      description: Base Serializer for User list
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+      required:
+      - id
+      - phone_number
+    BaseUserDetail:
+      type: object
+      description: Base Serializer for User list
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+      required:
+      - id
+      - phone_number
+      - profile_picture
+    BaseVariant:
+      type: object
+      description: Base Serializer for Variant.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        price:
+          type: number
+          format: double
+        is_discount_available:
+          type: boolean
+          description: Check if a discount is available for the variant.
+          readOnly: true
+        discount:
+          type: number
+          format: double
+          description: Returns the discount percentage if available, otherwise 0.
+          readOnly: true
+        actual_price:
+          type: number
+          format: double
+          description: Returns the discounted price if a discount is available, otherwise
+            the original price.
+          readOnly: true
+      required:
+      - actual_price
+      - discount
+      - id
+      - identity
+      - is_discount_available
+    BlankEnum:
+      enum:
+      - ''
+    BrewMarkCUD:
+      type: object
+      description: Serializer for BrewMark CUD
+      properties:
+        product:
+          type: integer
+      required:
+      - product
+    BrewMarkList:
+      type: object
+      description: Serializer class for listing BrewMarks
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+        product:
+          $ref: '#/components/schemas/BrewMarkProductDetail'
+      required:
+      - id
+      - product
+      - user
+    BrewMarkProductDetail:
+      type: object
+      description: Serializer class for detailed brewmark information
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          type: string
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+      required:
+      - category
+      - id
+      - identity
+      - image
+    CardTypeEnum:
+      enum:
+      - normal
+      - large
+      - small
+      type: string
+      description: |-
+        * `normal` - Normal
+        * `large` - Large
+        * `small` - Small
+    CartAddRemove:
+      type: object
+      description: Serializer for adding/removing items from cart
+      properties:
+        type:
+          allOf:
+          - $ref: '#/components/schemas/Type9cfEnum'
+          default: product
+        combo:
+          type: integer
+        product:
+          type: integer
+        variant:
+          type: integer
+        action:
+          allOf:
+          - $ref: '#/components/schemas/CartAddRemoveActionEnum'
+          default: add
+    CartAddRemoveActionEnum:
+      enum:
+      - add
+      - remove
+      type: string
+      description: |-
+        * `add` - add
+        * `remove` - remove
+    CartDetail:
+      type: object
+      description: Serializer for cart details
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+        cart_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItemList'
+          readOnly: true
+        gst:
+          type: string
+          readOnly: true
+        gst_amount:
+          type: string
+          readOnly: true
+        handling_fee:
+          type: string
+          readOnly: true
+        processing_fee:
+          type: string
+          readOnly: true
+        additional_charges:
+          type: string
+          readOnly: true
+        delivery_fee:
+          type: string
+          readOnly: true
+        total_item_price:
+          type: string
+          readOnly: true
+        total_price:
+          type: string
+          readOnly: true
+        actual_amount:
+          type: string
+          readOnly: true
+        payable_amount:
+          type: string
+          readOnly: true
+        saved_amount:
+          type: string
+          readOnly: true
+        coupon:
+          type: string
+          readOnly: true
+        coupon_discount_amount:
+          type: string
+          readOnly: true
+        is_coupon_valid:
+          type: string
+          readOnly: true
+      required:
+      - actual_amount
+      - additional_charges
+      - cart_items
+      - coupon
+      - coupon_discount_amount
+      - delivery_fee
+      - gst
+      - gst_amount
+      - handling_fee
+      - id
+      - is_coupon_valid
+      - payable_amount
+      - processing_fee
+      - saved_amount
+      - total_item_price
+      - total_price
+      - user
+    CartItemList:
+      type: object
+      description: Serializer for cart items
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        combo:
+          $ref: '#/components/schemas/ComboDetail'
+        product:
+          $ref: '#/components/schemas/CartProduct'
+        variant:
+          $ref: '#/components/schemas/CartVariant'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        total_price:
+          type: string
+          readOnly: true
+      required:
+      - combo
+      - id
+      - product
+      - quantity
+      - total_price
+      - variant
+    CartProduct:
+      type: object
+      description: Serializer for cart products
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+      required:
+      - id
+      - identity
+      - image
+    CartVariant:
+      type: object
+      description: Serializer for cart variants
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        price:
+          type: number
+          format: double
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+        actual_price:
+          type: number
+          format: double
+          description: Returns the discounted price if a discount is available, otherwise
+            the original price.
+          readOnly: true
+      required:
+      - actual_price
+      - id
+      - identity
+      - unit
+    CategoryCUD:
+      type: object
+      description: Serializer for Category CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: integer
+          nullable: true
+      required:
+      - identity
+      - image
+    CategoryEnum:
+      enum:
+      - marriages
+      - anniversaries
+      - birthdays
+      - corporate gatherings
+      - proposals
+      - others
+      type: string
+      description: |-
+        * `marriages` - Marriages
+        * `anniversaries` - Anniversaries
+        * `birthdays` - Birthdays
+        * `corporate gatherings` - Corporate Gatherings
+        * `proposals` - Proposals
+        * `others` - Others
+    CategoryList:
+      type: object
+      description: Serializer class for listing categories
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        is_active:
+          type: boolean
+        product_count:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - identity
+      - image
+      - product_count
+    CoinLedgerList:
+      type: object
+      description: Serializer for listing CoinLedger objects.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/CoinLedgerListTypeEnum'
+        transaction:
+          $ref: '#/components/schemas/TransactionEnum'
+        order:
+          type: integer
+          nullable: true
+        coin:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - transaction
+      - type
+    CoinLedgerListTypeEnum:
+      enum:
+      - credit
+      - debit
+      type: string
+      description: |-
+        * `credit` - Credit
+        * `debit` - Debit
+    ComboCUD:
+      type: object
+      description: Serializer class for Combo CUD
+      properties:
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        image:
+          type: integer
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComboItemCUD'
+      required:
+      - discount_type
+      - discount_value
+      - identity
+      - items
+    ComboDashboard:
+      type: object
+      description: Serializer class for Product Dashboard data.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+      required:
+      - avg_orders
+      - avg_quantity
+      - id
+      - total_sales
+    ComboDetail:
+      type: object
+      description: Detail serializer for Combo
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComboItemList'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+        total_price:
+          type: number
+          format: double
+          description: |-
+            Calculate the total price of all related combo items.
+
+            This method iterates through all related `ComboItem` objects and sums up their prices.
+          readOnly: true
+        discounted_price:
+          type: number
+          format: double
+          description: |-
+            Calculate the discounted price for the combo.
+
+            If the discount type is 'fixed', subtract the discount value from the total price of related combo items.
+            If the discount type is 'percentage', apply the discount percentage to the total price of related combo items.
+
+            Returns:
+                float: The discounted price.
+          readOnly: true
+      required:
+      - discounted_price
+      - id
+      - image
+      - items
+      - total_price
+    ComboItemCUD:
+      type: object
+      description: CUD Serializer class for Combo Items
+      properties:
+        combo_id:
+          type: integer
+        product:
+          type: integer
+        variant:
+          type: integer
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - product
+      - quantity
+      - variant
+    ComboItemList:
+      type: object
+      description: List serializer for Combo Items
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseProduct'
+        variant:
+          $ref: '#/components/schemas/BaseVariant'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        price:
+          type: number
+          format: double
+          description: |-
+            Calculate the total price for the combo.
+
+            This method computes the total price by multiplying the price of the variant
+            by the quantity of the combo.
+
+            Returns:
+                float: The total price of the combo.
+          readOnly: true
+      required:
+      - id
+      - price
+      - product
+      - quantity
+      - variant
+    ComboList:
+      type: object
+      description: List Serializer for Combo
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        no_of_products:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - no_of_products
+    CouponAppliedOnEnum:
+      enum:
+      - categories
+      - order_item
+      type: string
+      description: |-
+        * `categories` - Categories
+        * `order_item` - Order Item
+    CouponCUD:
+      type: object
+      description: |-
+        Serializer for Creating, Updating, and Deleting Coupon objects.
+
+        This serializer handles validation for different coupon configurations,
+        including fixed and percentage-based discounts, applicable categories,
+        transaction amount thresholds, and coupon validity period.
+      properties:
+        coupon_code:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        thumbnail:
+          type: integer
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+          minimum: 1
+        discount_amount_upto:
+          type: number
+          format: double
+          minimum: 1
+        min_transaction_amount:
+          type: number
+          format: double
+          minimum: 1
+        max_transaction_amount:
+          type: number
+          format: double
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        categories:
+          type: array
+          items:
+            type: integer
+      required:
+      - coupon_applied_on
+      - coupon_code
+      - description
+      - discount_type
+      - discount_value
+      - max_transaction_amount
+      - min_transaction_amount
+      - user_type
+      - valid_from
+      - valid_to
+    CouponDetail:
+      type: object
+      description: |-
+        Serializer for listing Coupon objects.
+
+        This read-only serializer is used for retrieving coupon details, typically
+        in GET requests for listing or viewing individual coupon instances.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 512
+        discount_value:
+          type: number
+          format: double
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_active:
+          type: boolean
+        description:
+          type: string
+        thumbnail:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_amount_upto:
+          type: number
+          format: double
+          nullable: true
+        min_transaction_amount:
+          type: number
+          format: double
+        max_transaction_amount:
+          type: number
+          format: double
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseIdentity'
+          readOnly: true
+      required:
+      - categories
+      - coupon_code
+      - created_at
+      - description
+      - discount_value
+      - id
+      - max_transaction_amount
+      - min_transaction_amount
+      - thumbnail
+      - valid_from
+      - valid_to
+    CouponList:
+      type: object
+      description: |-
+        Serializer for listing Coupon objects.
+
+        This read-only serializer is used for retrieving coupon details, typically
+        in GET requests for listing or viewing individual coupon instances.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 512
+        discount_value:
+          type: number
+          format: double
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_active:
+          type: boolean
+        valid_to:
+          type: string
+          format: date
+      required:
+      - coupon_code
+      - created_at
+      - discount_value
+      - id
+      - valid_to
+    CustomerDashboard:
+      type: object
+      description: |-
+        Serializer for representing customer dashboard data.
+        This serializer is used to provide a read-only representation of customer-related
+        data, including the total number of brewmarks and the most ordered product.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        total_brewmarks:
+          type: string
+          readOnly: true
+        most_ordered:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - most_ordered
+      - total_brewmarks
+    CustomerDetail:
+      type: object
+      description: Serializer class for detailed customer information
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        l2c_converted_on:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - id
+      - phone_number
+      - profile_picture
+    CustomerList:
+      type: object
+      description: Serializer class for list the customers
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        l2c_converted_on:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - id
+      - phone_number
+    DashBoard:
+      type: object
+      description: Serializer class for Main Dashboard in Admin Website
+      properties:
+        today_sales:
+          type: string
+          readOnly: true
+        total_sales:
+          type: string
+          readOnly: true
+        total_orders:
+          type: string
+          readOnly: true
+        total_customers:
+          type: string
+          readOnly: true
+      required:
+      - today_sales
+      - total_customers
+      - total_orders
+      - total_sales
+    DeliveryPartnerStatusEnum:
+      enum:
+      - assign_pending
+      - on_the_way_to_kitchen
+      - arrived_kitchen
+      - on_the_way_to_customer
+      - arrived_customer_doorstep
+      - delivered
+      type: string
+      description: |-
+        * `assign_pending` - Assign Pending
+        * `on_the_way_to_kitchen` - On the way to Kitchen
+        * `arrived_kitchen` - Arrived Kitchen
+        * `on_the_way_to_customer` - On the way To Customer
+        * `arrived_customer_doorstep` - Arrived Customer Doorstep
+        * `delivered` - Delivered
+    DiscountTypeEnum:
+      enum:
+      - percentage
+      - flat
+      type: string
+      description: |-
+        * `percentage` - Percentage
+        * `flat` - Flat
+    ExportList:
+      type: object
+      description: Serializer class For Export List Detail
+      properties:
+        name:
+          type: string
+        file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        type:
+          $ref: '#/components/schemas/TypeA82Enum'
+        status:
+          $ref: '#/components/schemas/ExportListStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - file
+      - name
+      - type
+    ExportListStatusEnum:
+      enum:
+      - processing
+      - completed
+      - failed
+      type: string
+      description: |-
+        * `processing` - Processing
+        * `completed` - Completed
+        * `failed` - Failed
+    FrequencyEnum:
+      enum:
+      - daily
+      - weekly
+      - monthly
+      type: string
+      description: |-
+        * `daily` - Daily
+        * `weekly` - Weekly
+        * `monthly` - Monthly
+    GenericActiveField:
+      type: object
+      description: Serializer class for change is_active field
+      properties:
+        is_active:
+          type: boolean
+      required:
+      - is_active
+    HomePage:
+      type: object
+      description: Serializer to structure the entire home page response.
+      properties:
+        top_banner:
+          $ref: '#/components/schemas/AppBanner'
+        sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/Section'
+      required:
+      - sections
+    InvoiceCreate:
+      type: object
+      description: Create Invoice Serializer
+      properties:
+        transaction_id:
+          type: string
+          nullable: true
+          maxLength: 512
+        transaction_method:
+          type: string
+          nullable: true
+          maxLength: 512
+      required:
+      - transaction_id
+      - transaction_method
+    InvoiceList:
+      type: object
+      description: List Serializer for Invoice
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        transaction_id:
+          type: string
+          nullable: true
+          maxLength: 512
+        transaction_method:
+          type: string
+          nullable: true
+          maxLength: 512
+        paid_on:
+          type: string
+          format: date-time
+          nullable: true
+        user:
+          $ref: '#/components/schemas/BaseUser'
+        order:
+          $ref: '#/components/schemas/Order'
+        paid_amount:
+          type: number
+          format: double
+        month:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        year:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - order
+      - user
+    ItemTypeEnum:
+      enum:
+      - product
+      - combo
+      type: string
+      description: |-
+        * `product` - Product
+        * `combo` - Combo
+    KitchenCUD:
+      type: object
+      description: Serializer class for Kitchen CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: integer
+          nullable: true
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenCUDKitchenTypeEnum'
+        kitchen_user:
+          $ref: '#/components/schemas/KitchenUserCUD'
+        uengage_store_id:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        poc_name:
+          type: string
+          maxLength: 512
+        poc_number:
+          type: string
+        gst_number:
+          type: string
+        pan_number:
+          type: string
+        address_line1:
+          type: string
+          maxLength: 512
+        address_line2:
+          type: string
+          nullable: true
+          maxLength: 512
+        area:
+          type: string
+          maxLength: 512
+        pincode:
+          type: integer
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+      required:
+      - address_line1
+      - address_line2
+      - area
+      - gst_number
+      - identity
+      - image
+      - kitchen_type
+      - kitchen_user
+      - latitude
+      - longitude
+      - pan_number
+      - pincode
+      - poc_name
+      - poc_number
+      - uengage_store_id
+    KitchenCUDKitchenTypeEnum:
+      enum:
+      - own
+      - franchise
+      type: string
+      description: |-
+        * `own` - own
+        * `franchise` - franchise
+    KitchenDashboard:
+      type: object
+      description: Serializer class for Kitchen Dashboard
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+        total_products:
+          type: string
+          readOnly: true
+        out_of_stock:
+          type: string
+          readOnly: true
+      required:
+      - avg_orders
+      - avg_quantity
+      - id
+      - identity
+      - out_of_stock
+      - total_products
+      - total_sales
+    KitchenDetail:
+      type: object
+      description: Serializer class for Kitchen Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        identity:
+          type: string
+          maxLength: 512
+        kitchen_user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        poc_name:
+          type: string
+          maxLength: 512
+        poc_number:
+          type: string
+          maxLength: 128
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenType6f5Enum'
+        gst_number:
+          type: string
+          maxLength: 512
+        pan_number:
+          type: string
+          maxLength: 512
+        area:
+          type: string
+          maxLength: 512
+        pincode:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        address_line1:
+          type: string
+          maxLength: 512
+        address_line2:
+          type: string
+          nullable: true
+          maxLength: 512
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        uengage_store_id:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_open:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - address_line1
+      - area
+      - created_at
+      - gst_number
+      - id
+      - identity
+      - image
+      - kitchen_user
+      - latitude
+      - longitude
+      - pan_number
+      - pincode
+      - poc_name
+      - poc_number
+      - uengage_store_id
+    KitchenInventoryCUD:
+      type: object
+      description: Serializer for  Kitchen Inventory CUD
+      properties:
+        is_available:
+          type: boolean
+        available_quantity:
+          type: number
+          format: double
+      required:
+      - available_quantity
+      - is_available
+    KitchenInventoryList:
+      type: object
+      description: Serializer class for Kitchen Inventory List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseProduct'
+        unit:
+          type: string
+          readOnly: true
+        is_available:
+          type: boolean
+        available_quantity:
+          type: number
+          format: double
+      required:
+      - id
+      - product
+      - unit
+    KitchenList:
+      type: object
+      description: Serializer class for List the Kitchens
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenType6f5Enum'
+        kitchen_user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        is_open:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - identity
+      - kitchen_user
+    KitchenOpenStatus:
+      type: object
+      description: Serializer for retrieving the open status of a kitchen.
+      properties:
+        is_open:
+          type: boolean
+    KitchenOrderStatusUpdate:
+      type: object
+      description: |-
+        Serializer to handle kitchen status updates for an Order.
+
+        This serializer allows updating the `kitchen_status` of an order,
+        but enforces the following business rules:
+
+        1. The current `kitchen_status` of the order must be `'waiting_for_acceptance'`.
+        2. The new status must be `'preparing'`.
+
+        If these conditions are not met, a validation error is raised.
+        On successful validation, it also updates the `order_status` to `'preparing'`.
+      properties:
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+      required:
+      - kitchen_status
+    KitchenStatusEnum:
+      enum:
+      - waiting_for_acceptance
+      - preparing
+      - ready
+      - picked
+      - cancelled
+      type: string
+      description: |-
+        * `waiting_for_acceptance` - Waiting for Acceptance
+        * `preparing` - Preparing
+        * `ready` - Ready
+        * `picked` - Picked
+        * `cancelled` - Cancelled
+    KitchenStatusUpdate:
+      type: object
+      description: Serializer for updating the status of a kitchen.
+      properties:
+        is_open:
+          type: boolean
+      required:
+      - is_open
+    KitchenType6f5Enum:
+      enum:
+      - own
+      - franchise
+      type: string
+      description: |-
+        * `own` - Own
+        * `franchise` - Franchise
+    KitchenUserCUD:
+      type: object
+      description: Serializer class for Kitchen User CUD
+      properties:
+        name:
+          type: string
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+      required:
+      - email
+      - phone_number
+    LeadCreate:
+      type: object
+      description: Serializer Class for create Lead
+      properties:
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+        date_of_birth:
+          type: string
+          format: date
+      required:
+      - name
+      - phone_number
+    LeadDetail:
+      type: object
+      description: Serializer class for detailed lead information
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        lead_type:
+          $ref: '#/components/schemas/LeadTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - phone_number
+      - profile_picture
+    LeadList:
+      type: object
+      description: Serializer Class for List the leads
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        lead_type:
+          $ref: '#/components/schemas/LeadTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - phone_number
+    LeadTypeEnum:
+      enum:
+      - app_login
+      - offline_lead
+      type: string
+      description: |-
+        * `app_login` - App Login
+        * `offline_lead` - Offline Lead
+    NoOfEmployeesEnum:
+      enum:
+      - 10-50
+      - 50-100
+      - 100-200
+      - above two hundred
+      type: string
+      description: |-
+        * `10-50` - 10-50
+        * `50-100` - 50-100
+        * `100-200` - 100-200
+        * `above two hundred` - Above Two Hundred
+    NoteCUDserializer:
+      type: object
+      description: |-
+        NoteCUDserializer is a serializer for creating, updating, and deleting Note objects.
+        Raises:
+            - serializers.ValidationError: If the model_name is invalid, the object does not exist,
+              or the user does not have the required permissions for a Ticket object.
+      properties:
+        model_name:
+          type: string
+          writeOnly: true
+        id:
+          type: integer
+          writeOnly: true
+        message:
+          type: string
+      required:
+      - id
+      - message
+      - model_name
+    NoteDetail:
+      type: object
+      description: Serializer for detailed representation of the Note model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        message:
+          type: string
+        user_type:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - message
+      - user_type
+    NullEnum:
+      enum:
+      - null
+    Order:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        payable_amount:
+          type: number
+          format: double
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+        delivery_partner_status:
+          $ref: '#/components/schemas/DeliveryPartnerStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+    OrderCancellation:
+      type: object
+      description: Serializer for order cancellation
+      properties:
+        order:
+          type: integer
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - order
+      - reason
+    OrderCreate:
+      type: object
+      description: Order CUD Serializer
+      properties:
+        user:
+          type: integer
+        kitchen:
+          type: integer
+          nullable: true
+        gst:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        handling_fee:
+          type: number
+          format: double
+        processing_fee:
+          type: number
+          format: double
+        delivery_fee:
+          type: number
+          format: double
+        address:
+          type: integer
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemCreate'
+        invoice:
+          $ref: '#/components/schemas/InvoiceCreate'
+      required:
+      - address
+      - delivery_fee
+      - gst
+      - handling_fee
+      - invoice
+      - kitchen
+      - order_items
+      - processing_fee
+      - user
+    OrderCustomer:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+      required:
+      - id
+      - phone_number
+    OrderDetail:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/OrderCustomer'
+        gst:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        handling_fee:
+          type: number
+          format: double
+        processing_fee:
+          type: number
+          format: double
+        delivery_fee:
+          type: number
+          format: double
+        gst_amount:
+          type: number
+          format: double
+        total_item_price:
+          type: number
+          format: double
+        total_price:
+          type: number
+          format: double
+        payable_amount:
+          type: number
+          format: double
+        saved_amount:
+          type: number
+          format: double
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        delivery_partner_status:
+          $ref: '#/components/schemas/DeliveryPartnerStatusEnum'
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+        kitchen:
+          $ref: '#/components/schemas/BaseKitchen'
+        address:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        delivered_on:
+          type: string
+          format: date-time
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDetail'
+        invoice:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseInvoice'
+        tracking_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        delivery_partner_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_partner_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_duration:
+          type: string
+          readOnly: true
+      required:
+      - address
+      - created_at
+      - delivery_duration
+      - id
+      - invoice
+      - items
+      - kitchen
+      - user
+    OrderItemCreate:
+      type: object
+      description: Order Item CUD Serializer
+      properties:
+        combo:
+          type: integer
+        type:
+          allOf:
+          - $ref: '#/components/schemas/Type9cfEnum'
+          default: product
+        combo_detail:
+          type: string
+          readOnly: true
+        product:
+          type: integer
+        variant:
+          type: integer
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        price:
+          type: string
+          readOnly: true
+        total_price:
+          type: string
+          readOnly: true
+      required:
+      - combo_detail
+      - price
+      - quantity
+      - total_price
+    OrderItemDetail:
+      type: object
+      description: Serializer for Order Item List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/Type9cfEnum'
+        combo:
+          type: integer
+          nullable: true
+        combo_detail:
+          nullable: true
+        product:
+          $ref: '#/components/schemas/BaseIdentity'
+        variant:
+          $ref: '#/components/schemas/BaseIdentity'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        price:
+          type: number
+          format: double
+        total_price:
+          type: number
+          format: double
+      required:
+      - id
+      - product
+      - quantity
+      - variant
+    OrderList:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        payable_amount:
+          type: number
+          format: double
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+        delivery_partner_status:
+          $ref: '#/components/schemas/DeliveryPartnerStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/OrderCustomer'
+        kitchen:
+          $ref: '#/components/schemas/BaseKitchen'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDetail'
+        delivery_partner_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_partner_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_duration:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - delivery_duration
+      - id
+      - items
+      - kitchen
+      - user
+    OrderProduct:
+      type: object
+      description: Serializer for cart products
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - identity
+      - image
+    OrderStatusEnum:
+      enum:
+      - order_placed
+      - preparing
+      - on_the_way
+      - arrived_doorstep
+      - delivered
+      - cancelled
+      type: string
+      description: |-
+        * `order_placed` - Order Placed
+        * `preparing` - Preparing
+        * `on_the_way` - On the way
+        * `arrived_doorstep` - Arrived Doorstep
+        * `delivered` - Delivered
+        * `cancelled` - Cancelled
+    OrderVariant:
+      type: object
+      description: Serializer for cart variants
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+      required:
+      - id
+      - identity
+      - unit
+    PaginatedAddressBookListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AddressBookList'
+    PaginatedAppCategoryListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppCategoryList'
+    PaginatedAppCouponListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppCouponList'
+    PaginatedAppOrderListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppOrderList'
+    PaginatedAppTicketListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppTicketList'
+    PaginatedBaseCategoryListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseCategoryList'
+    PaginatedBaseUserList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseUser'
+    PaginatedBrewMarkListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/BrewMarkList'
+    PaginatedCategoryListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryList'
+    PaginatedCoinLedgerListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CoinLedgerList'
+    PaginatedComboListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComboList'
+    PaginatedCouponListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CouponList'
+    PaginatedCustomerListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerList'
+    PaginatedExportListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExportList'
+    PaginatedInvoiceListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvoiceList'
+    PaginatedKitchenInventoryListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/KitchenInventoryList'
+    PaginatedKitchenListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/KitchenList'
+    PaginatedLeadListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeadList'
+    PaginatedNoteDetailList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/NoteDetail'
+    PaginatedOrderListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderList'
+    PaginatedProductListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductList'
+    PaginatedProductVariantListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductVariantList'
+    PaginatedRatingsListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RatingsList'
+    PaginatedSpecialMenuDetailList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialMenuDetail'
+    PaginatedSpecialMenuListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialMenuList'
+    PaginatedSystemLogListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemLogList'
+    PaginatedTealiveryOrderListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TealiveryOrderList'
+    PaginatedTicketListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketList'
+    PaginatedUploadListList:
+      type: object
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UploadList'
+    PatchedBaseCategoryList:
+      type: object
+      description: Serializer for listing categories in a read-only format.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+    PatchedBaseUser:
+      type: object
+      description: Base Serializer for User list
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+    PatchedCategoryCUD:
+      type: object
+      description: Serializer for Category CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: integer
+          nullable: true
+    PatchedCategoryList:
+      type: object
+      description: Serializer class for listing categories
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        is_active:
+          type: boolean
+        product_count:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedCoinLedgerList:
+      type: object
+      description: Serializer for listing CoinLedger objects.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/CoinLedgerListTypeEnum'
+        transaction:
+          $ref: '#/components/schemas/TransactionEnum'
+        order:
+          type: integer
+          nullable: true
+        coin:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedComboCUD:
+      type: object
+      description: Serializer class for Combo CUD
+      properties:
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        image:
+          type: integer
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComboItemCUD'
+    PatchedComboDashboard:
+      type: object
+      description: Serializer class for Product Dashboard data.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+    PatchedComboDetail:
+      type: object
+      description: Detail serializer for Combo
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ComboItemList'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+        total_price:
+          type: number
+          format: double
+          description: |-
+            Calculate the total price of all related combo items.
+
+            This method iterates through all related `ComboItem` objects and sums up their prices.
+          readOnly: true
+        discounted_price:
+          type: number
+          format: double
+          description: |-
+            Calculate the discounted price for the combo.
+
+            If the discount type is 'fixed', subtract the discount value from the total price of related combo items.
+            If the discount type is 'percentage', apply the discount percentage to the total price of related combo items.
+
+            Returns:
+                float: The discounted price.
+          readOnly: true
+    PatchedComboList:
+      type: object
+      description: List Serializer for Combo
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          nullable: true
+          maxLength: 512
+        no_of_products:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedCouponCUD:
+      type: object
+      description: |-
+        Serializer for Creating, Updating, and Deleting Coupon objects.
+
+        This serializer handles validation for different coupon configurations,
+        including fixed and percentage-based discounts, applicable categories,
+        transaction amount thresholds, and coupon validity period.
+      properties:
+        coupon_code:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        thumbnail:
+          type: integer
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: number
+          format: double
+          minimum: 1
+        discount_amount_upto:
+          type: number
+          format: double
+          minimum: 1
+        min_transaction_amount:
+          type: number
+          format: double
+          minimum: 1
+        max_transaction_amount:
+          type: number
+          format: double
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        categories:
+          type: array
+          items:
+            type: integer
+    PatchedCouponDetail:
+      type: object
+      description: |-
+        Serializer for listing Coupon objects.
+
+        This read-only serializer is used for retrieving coupon details, typically
+        in GET requests for listing or viewing individual coupon instances.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 512
+        discount_value:
+          type: number
+          format: double
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_active:
+          type: boolean
+        description:
+          type: string
+        thumbnail:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_amount_upto:
+          type: number
+          format: double
+          nullable: true
+        min_transaction_amount:
+          type: number
+          format: double
+        max_transaction_amount:
+          type: number
+          format: double
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseIdentity'
+          readOnly: true
+    PatchedCouponList:
+      type: object
+      description: |-
+        Serializer for listing Coupon objects.
+
+        This read-only serializer is used for retrieving coupon details, typically
+        in GET requests for listing or viewing individual coupon instances.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        coupon_code:
+          type: string
+          maxLength: 512
+        discount_value:
+          type: number
+          format: double
+        user_type:
+          $ref: '#/components/schemas/UserType7e6Enum'
+        coupon_applied_on:
+          $ref: '#/components/schemas/CouponAppliedOnEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_active:
+          type: boolean
+        valid_to:
+          type: string
+          format: date
+    PatchedCustomerDashboard:
+      type: object
+      description: |-
+        Serializer for representing customer dashboard data.
+        This serializer is used to provide a read-only representation of customer-related
+        data, including the total number of brewmarks and the most ordered product.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        total_brewmarks:
+          type: string
+          readOnly: true
+        most_ordered:
+          type: string
+          readOnly: true
+    PatchedCustomerDetail:
+      type: object
+      description: Serializer class for detailed customer information
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        l2c_converted_on:
+          type: string
+          format: date-time
+          nullable: true
+    PatchedCustomerList:
+      type: object
+      description: Serializer class for list the customers
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        l2c_converted_on:
+          type: string
+          format: date-time
+          nullable: true
+    PatchedExportList:
+      type: object
+      description: Serializer class For Export List Detail
+      properties:
+        name:
+          type: string
+        file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        type:
+          $ref: '#/components/schemas/TypeA82Enum'
+        status:
+          $ref: '#/components/schemas/ExportListStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedInvoiceList:
+      type: object
+      description: List Serializer for Invoice
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        transaction_id:
+          type: string
+          nullable: true
+          maxLength: 512
+        transaction_method:
+          type: string
+          nullable: true
+          maxLength: 512
+        paid_on:
+          type: string
+          format: date-time
+          nullable: true
+        user:
+          $ref: '#/components/schemas/BaseUser'
+        order:
+          $ref: '#/components/schemas/Order'
+        paid_amount:
+          type: number
+          format: double
+        month:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        year:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedKitchenCUD:
+      type: object
+      description: Serializer class for Kitchen CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        image:
+          type: integer
+          nullable: true
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenCUDKitchenTypeEnum'
+        kitchen_user:
+          $ref: '#/components/schemas/KitchenUserCUD'
+        uengage_store_id:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        poc_name:
+          type: string
+          maxLength: 512
+        poc_number:
+          type: string
+        gst_number:
+          type: string
+        pan_number:
+          type: string
+        address_line1:
+          type: string
+          maxLength: 512
+        address_line2:
+          type: string
+          nullable: true
+          maxLength: 512
+        area:
+          type: string
+          maxLength: 512
+        pincode:
+          type: integer
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    PatchedKitchenDashboard:
+      type: object
+      description: Serializer class for Kitchen Dashboard
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+        total_products:
+          type: string
+          readOnly: true
+        out_of_stock:
+          type: string
+          readOnly: true
+    PatchedKitchenDetail:
+      type: object
+      description: Serializer class for Kitchen Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        identity:
+          type: string
+          maxLength: 512
+        kitchen_user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        poc_name:
+          type: string
+          maxLength: 512
+        poc_number:
+          type: string
+          maxLength: 128
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenType6f5Enum'
+        gst_number:
+          type: string
+          maxLength: 512
+        pan_number:
+          type: string
+          maxLength: 512
+        area:
+          type: string
+          maxLength: 512
+        pincode:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        address_line1:
+          type: string
+          maxLength: 512
+        address_line2:
+          type: string
+          nullable: true
+          maxLength: 512
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        uengage_store_id:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_open:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedKitchenInventoryCUD:
+      type: object
+      description: Serializer for  Kitchen Inventory CUD
+      properties:
+        is_available:
+          type: boolean
+        available_quantity:
+          type: number
+          format: double
+    PatchedKitchenInventoryList:
+      type: object
+      description: Serializer class for Kitchen Inventory List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseProduct'
+        unit:
+          type: string
+          readOnly: true
+        is_available:
+          type: boolean
+        available_quantity:
+          type: number
+          format: double
+    PatchedKitchenList:
+      type: object
+      description: Serializer class for List the Kitchens
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        kitchen_type:
+          $ref: '#/components/schemas/KitchenType6f5Enum'
+        kitchen_user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        is_open:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedKitchenOrderStatusUpdate:
+      type: object
+      description: |-
+        Serializer to handle kitchen status updates for an Order.
+
+        This serializer allows updating the `kitchen_status` of an order,
+        but enforces the following business rules:
+
+        1. The current `kitchen_status` of the order must be `'waiting_for_acceptance'`.
+        2. The new status must be `'preparing'`.
+
+        If these conditions are not met, a validation error is raised.
+        On successful validation, it also updates the `order_status` to `'preparing'`.
+      properties:
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+    PatchedKitchenStatusUpdate:
+      type: object
+      description: Serializer for updating the status of a kitchen.
+      properties:
+        is_open:
+          type: boolean
+    PatchedLeadCreate:
+      type: object
+      description: Serializer Class for create Lead
+      properties:
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+        email:
+          type: string
+          format: email
+        date_of_birth:
+          type: string
+          format: date
+    PatchedLeadDetail:
+      type: object
+      description: Serializer class for detailed lead information
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        email:
+          type: string
+          format: email
+          nullable: true
+          maxLength: 254
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+        profile_picture:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        lead_type:
+          $ref: '#/components/schemas/LeadTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedLeadList:
+      type: object
+      description: Serializer Class for List the leads
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          nullable: true
+          maxLength: 512
+        phone_number:
+          type: string
+          maxLength: 128
+        user_type:
+          $ref: '#/components/schemas/UserTypeDe4Enum'
+        is_active:
+          type: boolean
+        lead_type:
+          $ref: '#/components/schemas/LeadTypeEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedNoteCUDserializer:
+      type: object
+      description: |-
+        NoteCUDserializer is a serializer for creating, updating, and deleting Note objects.
+        Raises:
+            - serializers.ValidationError: If the model_name is invalid, the object does not exist,
+              or the user does not have the required permissions for a Ticket object.
+      properties:
+        model_name:
+          type: string
+          writeOnly: true
+        id:
+          type: integer
+          writeOnly: true
+        message:
+          type: string
+    PatchedNoteDetail:
+      type: object
+      description: Serializer for detailed representation of the Note model.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        message:
+          type: string
+        user_type:
+          type: string
+          readOnly: true
+    PatchedOrderCreate:
+      type: object
+      description: Order CUD Serializer
+      properties:
+        user:
+          type: integer
+        kitchen:
+          type: integer
+          nullable: true
+        gst:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        handling_fee:
+          type: number
+          format: double
+        processing_fee:
+          type: number
+          format: double
+        delivery_fee:
+          type: number
+          format: double
+        address:
+          type: integer
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemCreate'
+        invoice:
+          $ref: '#/components/schemas/InvoiceCreate'
+    PatchedOrderDetail:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/OrderCustomer'
+        gst:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        handling_fee:
+          type: number
+          format: double
+        processing_fee:
+          type: number
+          format: double
+        delivery_fee:
+          type: number
+          format: double
+        gst_amount:
+          type: number
+          format: double
+        total_item_price:
+          type: number
+          format: double
+        total_price:
+          type: number
+          format: double
+        payable_amount:
+          type: number
+          format: double
+        saved_amount:
+          type: number
+          format: double
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        delivery_partner_status:
+          $ref: '#/components/schemas/DeliveryPartnerStatusEnum'
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+        kitchen:
+          $ref: '#/components/schemas/BaseKitchen'
+        address:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        delivered_on:
+          type: string
+          format: date-time
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDetail'
+        invoice:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseInvoice'
+        tracking_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        delivery_partner_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_partner_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_duration:
+          type: string
+          readOnly: true
+    PatchedOrderList:
+      type: object
+      description: Serializer for Order List
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        payable_amount:
+          type: number
+          format: double
+        order_status:
+          $ref: '#/components/schemas/OrderStatusEnum'
+        kitchen_status:
+          $ref: '#/components/schemas/KitchenStatusEnum'
+        delivery_partner_status:
+          $ref: '#/components/schemas/DeliveryPartnerStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/OrderCustomer'
+        kitchen:
+          $ref: '#/components/schemas/BaseKitchen'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDetail'
+        delivery_partner_name:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_partner_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        delivery_duration:
+          type: string
+          readOnly: true
+    PatchedProductCUD:
+      type: object
+      description: Serializer for Product CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          type: integer
+        image:
+          type: integer
+          nullable: true
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+        is_variant_available:
+          type: boolean
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantCUD'
+    PatchedProductDashboard:
+      type: object
+      description: Serializer class for Product Dashboard data.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+    PatchedProductDetail:
+      type: object
+      description: |-
+        Serializer class for Detail view of product.
+        Derived from ProductListSerializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/BaseIdentity'
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        variant_count:
+          type: string
+          readOnly: true
+        is_variant_available:
+          type: boolean
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantList'
+          readOnly: true
+    PatchedProductList:
+      type: object
+      description: Serializer class for listing products
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/BaseIdentity'
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        variant_count:
+          type: string
+          readOnly: true
+    PatchedProductVariantList:
+      type: object
+      description: Serializer class for Listing variants in product
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          type: integer
+        is_active:
+          type: boolean
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantList'
+    PatchedSpecialMenuCUD:
+      type: object
+      description: Serializer for creating multiple SpecialMenu instances for multiple
+        dates.
+      properties:
+        dates:
+          type: array
+          items:
+            type: string
+            format: date
+        menus:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialMenuItemsCUD'
+    PatchedSpecialMenuDashboard:
+      type: object
+      description: SpecialMenuDashboardSerializer is a serializer for representing
+        the dashboard data of a special menu date.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          type: string
+          format: date
+        total_sales:
+          type: string
+          readOnly: true
+        revenue:
+          type: string
+          readOnly: true
+    PatchedSpecialMenuDetail:
+      type: object
+      description: Serializer for Detail Page of Special Menu
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          $ref: '#/components/schemas/SpecialMenuDateDetail'
+        category:
+          type: string
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseIdentity'
+        variant:
+          $ref: '#/components/schemas/BaseVariant'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        discount_price:
+          type: string
+          readOnly: true
+    PatchedSpecialMenuList:
+      type: object
+      description: Serializer for listing special menus.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          type: string
+          format: date
+        day_name:
+          type: string
+          readOnly: true
+        product_count:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedSystemLogList:
+      type: object
+      description: List serializer for System log
+      properties:
+        type:
+          $ref: '#/components/schemas/SystemLogListTypeEnum'
+        user:
+          type: integer
+          nullable: true
+        model:
+          type: string
+          readOnly: true
+        action:
+          $ref: '#/components/schemas/SystemLogListActionEnum'
+        message:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedTealiveryOrderCUD:
+      type: object
+      description: Serializer class for Tealivery Orders
+      properties:
+        type:
+          $ref: '#/components/schemas/TypeE55Enum'
+        user:
+          type: integer
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        status:
+          type: string
+        business_name:
+          type: string
+          maxLength: 512
+        frequency:
+          type: string
+        order_is_opened:
+          type: boolean
+        date_from:
+          type: string
+        date_to:
+          type: string
+        no_of_employees:
+          type: string
+        gst_number:
+          type: string
+        address:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+          nullable: true
+          maxLength: 512
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TealiveryOrderItemCUD'
+          writeOnly: true
+    PatchedTealiveryOrderDetail:
+      type: object
+      description: Serializer class for Tealivery Order Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/TypeE55Enum'
+        user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        order_is_opened:
+          type: boolean
+        business_name:
+          type: string
+          maxLength: 512
+        frequency:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          $ref: '#/components/schemas/Status0e1Enum'
+        date_from:
+          type: string
+          format: date
+          nullable: true
+        date_to:
+          type: string
+          format: date
+          nullable: true
+        no_of_employees:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/NoOfEmployeesEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        gst_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        address:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+          nullable: true
+          maxLength: 512
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TealiveryOrderItemsDetail'
+    PatchedTealiveryOrderList:
+      type: object
+      description: Serializer class for Tealivery Order list
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        order_is_opened:
+          type: boolean
+        business_name:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        frequency:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          $ref: '#/components/schemas/Status0e1Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedTealiveryOrderStatusUpdate:
+      type: object
+      description: Serializer class for Tealivery Status update
+      properties:
+        status:
+          type: string
+        order_is_opened:
+          type: boolean
+    PatchedTicketCUD:
+      type: object
+      description: Serializer class for CUD Ticket
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status9f0Enum'
+          default: open
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        subject:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        file:
+          type: integer
+        assigned_to:
+          type: integer
+        recipient:
+          type: integer
+        recipient_type:
+          $ref: '#/components/schemas/RecipientTypeEnum'
+        order:
+          type: integer
+    PatchedTicketDetail:
+      type: object
+      description: Serializer class for Ticket
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        subject:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        order:
+          allOf:
+          - $ref: '#/components/schemas/OrderDetail'
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_by:
+          $ref: '#/components/schemas/BaseUserDetail'
+        assigned_to:
+          $ref: '#/components/schemas/BaseUserDetail'
+        recipient:
+          $ref: '#/components/schemas/BaseUserDetail'
+        kitchen_id:
+          type: string
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+        recipient_type:
+          $ref: '#/components/schemas/RecipientTypeEnum'
+    PatchedTicketList:
+      type: object
+      description: Ticket List Serializer
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        order:
+          type: integer
+          nullable: true
+        subject:
+          type: string
+          maxLength: 512
+        assigned_to:
+          type: string
+          readOnly: true
+        recipient:
+          $ref: '#/components/schemas/BaseUser'
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        created_by:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+    PatchedUploadList:
+      type: object
+      description: Serializer class For Export List Detail
+      properties:
+        name:
+          type: string
+        error_file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        type:
+          $ref: '#/components/schemas/TypeA82Enum'
+        status:
+          $ref: '#/components/schemas/UploadListStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedVariantDelete:
+      type: object
+      description: Serializer class for deleting a Variant associated with a Product.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+    ProductCUD:
+      type: object
+      description: Serializer for Product CUD
+      properties:
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          type: integer
+        image:
+          type: integer
+          nullable: true
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+        is_variant_available:
+          type: boolean
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantCUD'
+      required:
+      - category
+      - identity
+      - image
+      - is_variant_available
+      - unit
+      - variant
+    ProductDashboard:
+      type: object
+      description: Serializer class for Product Dashboard data.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        total_sales:
+          type: string
+          readOnly: true
+        avg_orders:
+          type: string
+          readOnly: true
+        avg_quantity:
+          type: string
+          readOnly: true
+      required:
+      - avg_orders
+      - avg_quantity
+      - id
+      - identity
+      - total_sales
+    ProductDetail:
+      type: object
+      description: |-
+        Serializer class for Detail view of product.
+        Derived from ProductListSerializer.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/BaseIdentity'
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        variant_count:
+          type: string
+          readOnly: true
+        is_variant_available:
+          type: boolean
+        image:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantList'
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - id
+      - identity
+      - image
+      - variant
+      - variant_count
+    ProductList:
+      type: object
+      description: Serializer class for listing products
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/BaseIdentity'
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        variant_count:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - id
+      - identity
+      - variant_count
+    ProductRating:
+      type: object
+      description: Product Ratings Base Serializer
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+          nullable: true
+        combo:
+          type: integer
+          nullable: true
+        ratings:
+          type: number
+          format: double
+      required:
+      - id
+    ProductRatingsCreate:
+      type: object
+      description: Serializer class for Product Ratings Create
+      properties:
+        item_type:
+          $ref: '#/components/schemas/ItemTypeEnum'
+        product:
+          type: integer
+        combo:
+          type: integer
+        ratings:
+          type: integer
+          maximum: 5
+          minimum: 1
+      required:
+      - item_type
+      - ratings
+    ProductVariantList:
+      type: object
+      description: Serializer class for Listing variants in product
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        category:
+          type: integer
+        is_active:
+          type: boolean
+        variant:
+          type: array
+          items:
+            $ref: '#/components/schemas/VariantList'
+      required:
+      - category
+      - id
+      - identity
+      - variant
+    RatingsCreate:
+      type: object
+      description: Serializer class for Ratings CUD
+      properties:
+        order:
+          type: integer
+        ratings:
+          type: integer
+          maximum: 5
+          minimum: 1
+        review:
+          type: string
+          nullable: true
+        product_ratings:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductRatingsCreate'
+      required:
+      - order
+      - ratings
+    RatingsList:
+      type: object
+      description: Serializer class for List Ratings
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        customer:
+          type: integer
+        order:
+          type: integer
+        ratings:
+          type: number
+          format: double
+        review:
+          type: string
+          nullable: true
+        item_ratings:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductRating'
+      required:
+      - customer
+      - id
+      - item_ratings
+      - order
+    RecipientTypeEnum:
+      enum:
+      - admin
+      - customer
+      - delivery_partner
+      - kitchen
+      type: string
+      description: |-
+        * `admin` - Admin
+        * `customer` - Customer
+        * `delivery_partner` - Delivery Partner
+        * `kitchen` - Kitchen
+    SalesReport:
+      type: object
+      properties:
+        sales_report:
+          type: string
+          readOnly: true
+      required:
+      - sales_report
+    Section:
+      type: object
+      description: Serializer for dynamic sections on the home page.
+      properties:
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/SectionTypeEnum'
+        card_type:
+          $ref: '#/components/schemas/CardTypeEnum'
+        position:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+      - items
+      - name
+      - position
+      - type
+    SectionTypeEnum:
+      enum:
+      - banner
+      - card
+      - category
+      type: string
+      description: |-
+        * `banner` - Banner
+        * `card` - Card
+        * `category` - Category
+    SpecialMenuCUD:
+      type: object
+      description: Serializer for creating multiple SpecialMenu instances for multiple
+        dates.
+      properties:
+        dates:
+          type: array
+          items:
+            type: string
+            format: date
+        menus:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialMenuItemsCUD'
+      required:
+      - dates
+      - menus
+    SpecialMenuDashboard:
+      type: object
+      description: SpecialMenuDashboardSerializer is a serializer for representing
+        the dashboard data of a special menu date.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          type: string
+          format: date
+        total_sales:
+          type: string
+          readOnly: true
+        revenue:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - menu_date
+      - revenue
+      - total_sales
+    SpecialMenuDateDetail:
+      type: object
+      description: Serializer for representing detailed information about a special
+        menu date.
+      properties:
+        is_active:
+          type: boolean
+        menu_date:
+          type: string
+          format: date
+        day_name:
+          type: string
+          readOnly: true
+      required:
+      - day_name
+      - menu_date
+    SpecialMenuDetail:
+      type: object
+      description: Serializer for Detail Page of Special Menu
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          $ref: '#/components/schemas/SpecialMenuDateDetail'
+        category:
+          type: string
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseIdentity'
+        variant:
+          $ref: '#/components/schemas/BaseVariant'
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        discount_price:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - discount_price
+      - discount_type
+      - id
+      - menu_date
+      - product
+      - variant
+    SpecialMenuItemsCUD:
+      type: object
+      description: Serializer for creating, updating, and deleting SpecialMenu instances.
+      properties:
+        specialmenu_id:
+          type: integer
+        product:
+          type: integer
+        variant:
+          type: integer
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - discount
+      - discount_type
+      - product
+      - variant
+    SpecialMenuList:
+      type: object
+      description: Serializer for listing special menus.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        menu_date:
+          type: string
+          format: date
+        day_name:
+          type: string
+          readOnly: true
+        product_count:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - day_name
+      - id
+      - menu_date
+      - product_count
+    Status0e1Enum:
+      enum:
+      - subscribed
+      - yet to subscribe
+      - in progress
+      type: string
+      description: |-
+        * `subscribed` - Subscribed
+        * `yet to subscribe` - Yet to Subscribe
+        * `in progress` - In Progress
+    Status9f0Enum:
+      enum:
+      - open
+      - in_progress
+      - closed
+      type: string
+      description: |-
+        * `open` - Open
+        * `in_progress` - In Progress
+        * `closed` - Closed
+    SystemLogList:
+      type: object
+      description: List serializer for System log
+      properties:
+        type:
+          $ref: '#/components/schemas/SystemLogListTypeEnum'
+        user:
+          type: integer
+          nullable: true
+        model:
+          type: string
+          readOnly: true
+        action:
+          $ref: '#/components/schemas/SystemLogListActionEnum'
+        message:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - created_at
+      - message
+      - model
+      - type
+    SystemLogListActionEnum:
+      enum:
+      - created
+      - updated
+      - changed
+      - deleted
+      type: string
+      description: |-
+        * `created` - Created
+        * `updated` - Updated
+        * `changed` - Changed
+        * `deleted` - Deleted
+    SystemLogListTypeEnum:
+      enum:
+      - admin
+      - kitchen
+      type: string
+      description: |-
+        * `admin` - Admin
+        * `kitchen` - Kitchen
+    TealiveryOrderCUD:
+      type: object
+      description: Serializer class for Tealivery Orders
+      properties:
+        type:
+          $ref: '#/components/schemas/TypeE55Enum'
+        user:
+          type: integer
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        status:
+          type: string
+        business_name:
+          type: string
+          maxLength: 512
+        frequency:
+          type: string
+        order_is_opened:
+          type: boolean
+        date_from:
+          type: string
+        date_to:
+          type: string
+        no_of_employees:
+          type: string
+        gst_number:
+          type: string
+        address:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+          nullable: true
+          maxLength: 512
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TealiveryOrderItemCUD'
+          writeOnly: true
+      required:
+      - address
+      - business_name
+      - category
+      - description
+      - order_items
+      - type
+      - user
+    TealiveryOrderDetail:
+      type: object
+      description: Serializer class for Tealivery Order Detail
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/TypeE55Enum'
+        user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        order_is_opened:
+          type: boolean
+        business_name:
+          type: string
+          maxLength: 512
+        frequency:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          $ref: '#/components/schemas/Status0e1Enum'
+        date_from:
+          type: string
+          format: date
+          nullable: true
+        date_to:
+          type: string
+          format: date
+          nullable: true
+        no_of_employees:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/NoOfEmployeesEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        gst_number:
+          type: string
+          nullable: true
+          maxLength: 512
+        address:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+          nullable: true
+          maxLength: 512
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        order_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TealiveryOrderItemsDetail'
+      required:
+      - address
+      - business_name
+      - category
+      - created_at
+      - id
+      - order_items
+      - type
+      - user
+    TealiveryOrderItemCUD:
+      type: object
+      description: Serializer class for Tealivery Order Items
+      properties:
+        product:
+          type: integer
+        variant:
+          type: integer
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - product
+      - quantity
+      - variant
+    TealiveryOrderItemsDetail:
+      type: object
+      description: Serializer class for Tealivery order item serializer
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          $ref: '#/components/schemas/BaseProduct'
+        variant:
+          $ref: '#/components/schemas/BaseIdentity'
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - id
+      - product
+      - quantity
+      - variant
+    TealiveryOrderList:
+      type: object
+      description: Serializer class for Tealivery Order list
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          $ref: '#/components/schemas/BaseUserDetail'
+        order_is_opened:
+          type: boolean
+        business_name:
+          type: string
+          maxLength: 512
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        frequency:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/FrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          $ref: '#/components/schemas/Status0e1Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business_name
+      - category
+      - created_at
+      - id
+      - user
+    TealiveryOrderStatusUpdate:
+      type: object
+      description: Serializer class for Tealivery Status update
+      properties:
+        status:
+          type: string
+        order_is_opened:
+          type: boolean
+    TicketCUD:
+      type: object
+      description: Serializer class for CUD Ticket
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status9f0Enum'
+          default: open
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        subject:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        file:
+          type: integer
+        assigned_to:
+          type: integer
+        recipient:
+          type: integer
+        recipient_type:
+          $ref: '#/components/schemas/RecipientTypeEnum'
+        order:
+          type: integer
+      required:
+      - description
+      - subject
+      - type
+    TicketDashboard:
+      type: object
+      description: |-
+        TicketDashboardSerializer is a serializer class that provides a summary of ticket-related data
+        for the dashboard.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        active_tickets:
+          type: string
+          readOnly: true
+        resolved_tickets:
+          type: string
+          readOnly: true
+        avg_resolve_time:
+          type: string
+          readOnly: true
+      required:
+      - active_tickets
+      - avg_resolve_time
+      - id
+      - resolved_tickets
+    TicketDetail:
+      type: object
+      description: Serializer class for Ticket
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        subject:
+          type: string
+          maxLength: 512
+        description:
+          type: string
+        file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        order:
+          allOf:
+          - $ref: '#/components/schemas/OrderDetail'
+          nullable: true
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_by:
+          $ref: '#/components/schemas/BaseUserDetail'
+        assigned_to:
+          $ref: '#/components/schemas/BaseUserDetail'
+        recipient:
+          $ref: '#/components/schemas/BaseUserDetail'
+        kitchen_id:
+          type: string
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+        recipient_type:
+          $ref: '#/components/schemas/RecipientTypeEnum'
+      required:
+      - assigned_to
+      - created_at
+      - created_by
+      - description
+      - file
+      - id
+      - kitchen_id
+      - recipient
+      - recipient_type
+      - subject
+      - type
+    TicketList:
+      type: object
+      description: Ticket List Serializer
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        order:
+          type: integer
+          nullable: true
+        subject:
+          type: string
+          maxLength: 512
+        assigned_to:
+          type: string
+          readOnly: true
+        recipient:
+          $ref: '#/components/schemas/BaseUser'
+        type:
+          $ref: '#/components/schemas/Type841Enum'
+        status:
+          $ref: '#/components/schemas/Status9f0Enum'
+        created_by:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - assigned_to
+      - created_at
+      - created_by
+      - id
+      - recipient
+      - subject
+      - type
+    TopSellingProduct:
+      type: object
+      description: Retrieves the top 4 selling products for the current month.
+      properties:
+        top_selling_products:
+          type: string
+          readOnly: true
+      required:
+      - top_selling_products
+    TransactionEnum:
+      enum:
+      - order_bonus
+      - referral_bonus
+      - new_user_bonus
+      - coin_used
+      type: string
+      description: |-
+        * `order_bonus` - Order Bonus
+        * `referral_bonus` - Referral Bonus
+        * `new_user_bonus` - New User Bonus
+        * `coin_used` - Coin Used
+    Type841Enum:
+      enum:
+      - order
+      - general
+      type: string
+      description: |-
+        * `order` - Order
+        * `general` - General
+    Type9cfEnum:
+      enum:
+      - product
+      - combo
+      type: string
+      description: |-
+        * `product` - Product
+        * `combo` - Combo
+    TypeA82Enum:
+      enum:
+      - kitchen
+      type: string
+      description: '* `kitchen` - Kitchen'
+    TypeE55Enum:
+      enum:
+      - event
+      - subscription_home
+      - subscription_office
+      type: string
+      description: |-
+        * `event` - Event
+        * `subscription_home` - Subscription - Home
+        * `subscription_office` - Subscription - Office
+    UnitEnum:
+      enum:
+      - ml
+      - g
+      - pcs
+      - packs
+      - bottles
+      - serves
+      type: string
+      description: |-
+        * `ml` - ML
+        * `g` - G
+        * `pcs` - Pieces
+        * `packs` - Packs
+        * `bottles` - Bottles
+        * `serves` - Serves
+    UploadList:
+      type: object
+      description: Serializer class For Export List Detail
+      properties:
+        name:
+          type: string
+        error_file:
+          $ref: '#/components/schemas/BaseFileRetrieve'
+        type:
+          $ref: '#/components/schemas/TypeA82Enum'
+        status:
+          $ref: '#/components/schemas/UploadListStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - error_file
+      - name
+      - type
+    UploadListStatusEnum:
+      enum:
+      - processing
+      - success
+      - partially_success
+      - failed
+      type: string
+      description: |-
+        * `processing` - Processing
+        * `success` - Success
+        * `partially_success` - Partially Success
+        * `failed` - Failed
+    UserCurrentLocation:
+      type: object
+      description: Serializer class for user's current location
+      properties:
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        address:
+          type: integer
+          nullable: true
+    UserProfileUpdate:
+      type: object
+      description: Base Serializer class for Update User Profile
+      properties:
+        email:
+          type: string
+          format: email
+        profile_picture:
+          type: integer
+        name:
+          type: string
+        date_of_birth:
+          type: string
+          format: date
+          nullable: true
+    UserType7e6Enum:
+      enum:
+      - all_user
+      - existing_user
+      - new_user
+      type: string
+      description: |-
+        * `all_user` - All User
+        * `existing_user` - Existing User
+        * `new_user` - New User
+    UserTypeDe4Enum:
+      enum:
+      - admin
+      - customer
+      - delivery_partner
+      - kitchen
+      type: string
+      description: |-
+        * `admin` - Admin
+        * `customer` - Customer
+        * `delivery_partner` - Delivery Partner
+        * `kitchen` - Kitchen
+    VariantCUD:
+      type: object
+      description: Serializer class for CUD Variant
+      properties:
+        variant_id:
+          type: integer
+        identity:
+          type: string
+          maxLength: 512
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+        price:
+          type: number
+          format: double
+      required:
+      - identity
+      - price
+      - quantity
+    VariantDelete:
+      type: object
+      description: Serializer class for deleting a Variant associated with a Product.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+      required:
+      - id
+    VariantList:
+      type: object
+      description: Serializer class for list Variant
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        identity:
+          type: string
+          maxLength: 512
+        price:
+          type: number
+          format: double
+        is_discount_available:
+          type: boolean
+          description: Check if a discount is available for the variant.
+          readOnly: true
+        discount:
+          type: number
+          format: double
+          description: Returns the discount percentage if available, otherwise 0.
+          readOnly: true
+        actual_price:
+          type: number
+          format: double
+          description: Returns the discounted price if a discount is available, otherwise
+            the original price.
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        unit:
+          $ref: '#/components/schemas/UnitEnum'
+        is_available:
+          type: string
+          readOnly: true
+      required:
+      - actual_price
+      - discount
+      - id
+      - identity
+      - is_available
+      - is_discount_available
+      - unit
+    VerifyPayment:
+      type: object
+      description: |-
+        Serializer to validate the data returned from Razorpay after a payment is completed.
+
+        Fields:
+            razorpay_order_id (str): The unique identifier for the Razorpay order.
+            razorpay_payment_id (str): The unique identifier for the Razorpay payment transaction.
+            razorpay_signature (str): The signature returned by Razorpay to verify payment authenticity.
+
+        This serializer is used to verify the integrity and authenticity of the payment
+        using Razorpay�s signature verification method.
+      properties:
+        razorpay_order_id:
+          type: string
+        razorpay_payment_id:
+          type: string
+        razorpay_signature:
+          type: string
+      required:
+      - razorpay_order_id
+      - razorpay_payment_id
+      - razorpay_signature
+    _:
+      type: object
+      description: Serializer for write.
+      properties:
+        file:
+          type: string
+          format: uri
+          nullable: true
+        id:
+          type: integer
+          readOnly: true
+      required:
+      - id
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

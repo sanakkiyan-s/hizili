@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gohizligo",
+      "sha256_cert_fingerprints": [
+        "93:FF:CA:01:23:3A:91:86:97:E4:73:28:42:5E:EF:69:00:C8:F0:0E:C9:35:30:CE:5D:1E:C2:6A:95:E2:20:EC"
+      ]
+    }
+  }
+]
